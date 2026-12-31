@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827"><title>GudangKu — Sistem Inventory</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">G</div><p class="eyebrow">INVENTORY MANAGEMENT</p><h1>GudangKu</h1><p class="muted">Masuk untuk mengelola persediaan seluruh gedung.</p>
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary full" type="submit">Masuk ke aplikasi</button><p id="loginError" class="error"></p>
+      <p class="tiny muted">Akun administrator dibuat dari environment variables Vercel.</p>
+    </form>
+  </div>
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark small">G</div><div><strong>GudangKu</strong><small>Inventory System</small></div></div>
+      <div class="nav-label">MENU UTAMA</div>
+      <button class="nav active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav" data-page="buildings"><span>▤</span> Data Gedung</button>
+      <button class="nav" data-page="products"><span>▣</span> Data Barang</button>
+      <button class="nav" data-page="stock"><span>▥</span> Stok per Gedung</button>
+      <div class="nav-label">OPERASIONAL</div>
+      <button class="nav" data-page="movement"><span>⇄</span> Transaksi Stok</button>
+      <button class="nav" data-page="history"><span>◷</span> Riwayat Transaksi</button>
+      <div class="sidebar-bottom"><div class="user-chip"><div class="avatar">A</div><div><strong id="userName">Administrator</strong><small id="userRole">ADMIN</small></div></div><button id="logoutBtn" class="logout">Keluar ↗</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow" id="pageEyebrow">OVERVIEW</p><h2 id="pageTitle">Dashboard</h2></div><div class="top-actions"><span class="online"><i></i> Database terhubung</span><span id="today"></span></div></header>
+      <section id="pageContent" class="content"></section>
+      <footer>GudangKu Inventory · Data tersimpan di Turso Cloud</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body></html>
